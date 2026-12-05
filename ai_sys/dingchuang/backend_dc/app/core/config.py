@@ -22,10 +22,11 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     # --- 数据库：拆成独立字段，避免密码含 @ : / 等字符时 DSN 解析错位 ---
+    # 敏感项无默认值，必须从外置 .env 读取；缺失时启动即报错，禁止弱默认入库。
     DB_HOST: str = "127.0.0.1"
     DB_PORT: int = 3306
     DB_USER: str = "app_user"
-    DB_PASSWORD: str = ""
+    DB_PASSWORD: str = Field(...)
     DB_NAME: str = "app_db"
 
     # --- 服务监听 ---
@@ -34,12 +35,12 @@ class Settings(BaseSettings):
     FRONTEND_DEV_PORT: int = 5173
     FRONTEND_PREVIEW_PORT: int = 4173
 
-    # --- 安全 ---
-    SECRET_KEY: str = Field(default="change-me-in-production")
+    # --- 安全：密钥/初始密码无默认值，只从外置 .env 读取 ---
+    SECRET_KEY: str = Field(...)
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 12
     INITIAL_ADMIN_USERNAME: str = "admin"
-    INITIAL_ADMIN_PASSWORD: str = ""
+    INITIAL_ADMIN_PASSWORD: str = Field(...)
 
     # --- 浏览器插件（紫鸟 BSR 链接采集）---
     # 主用方式：插件用 ERP 账号登录换 token（Authorization: Bearer）。
