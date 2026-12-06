@@ -16,6 +16,7 @@ export interface MenuGroupMeta {
 }
 
 export const MENU_GROUPS: MenuGroupMeta[] = [
+  { title: '财务', icon: 'Money', subGroups: ['财务设置'] },
   { title: '设置', icon: 'Setting' },
   { title: '紫鸟信息', icon: 'Connection' },
 ]

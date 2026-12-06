@@ -1,4 +1,4 @@
-"""初始化数据库：建表 + 六模块权限种子 + 初始管理员。
+"""初始化数据库：建表 + 六模块与信用卡信息权限种子 + 初始管理员。
 
 用法：
     cd /home/ubuntu/apps/dingchuang/backend
@@ -22,7 +22,7 @@ from app.models import (
     User,
 )
 
-# 六模块功能权限：模块 → 功能 → 操作
+# 六模块 + 信用卡信息功能权限：模块 → 功能 → 操作
 PERMISSION_TREE: list[tuple[str, str, list[tuple[str, str, list[tuple[str, str]]]]]] = [
     (
         "system",
@@ -42,6 +42,13 @@ PERMISSION_TREE: list[tuple[str, str, list[tuple[str, str, list[tuple[str, str]]
             ("shop", "店铺管理", [("view", "查看"), ("add", "添加"), ("edit", "编辑"), ("delete", "删除")]),
             ("address", "地址管理", [("view", "查看"), ("add", "添加"), ("edit", "编辑"), ("delete", "删除")]),
             ("address_usage", "地址使用记录", [("view", "查看"), ("add", "添加"), ("edit", "编辑"), ("delete", "删除")]),
+        ],
+    ),
+    (
+        "finance",
+        "财务管理",
+        [
+            ("credit_card", "信用卡信息", [("view", "查看"), ("add", "添加"), ("edit", "编辑"), ("delete", "删除")]),
         ],
     ),
     (

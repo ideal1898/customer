@@ -46,6 +46,12 @@ const router = createRouter({
           meta: { title: '地址使用记录', icon: 'Document' },
         },
         {
+          path: 'finance/credit-cards',
+          name: 'finance-credit-cards',
+          component: () => import('@/views/finance/CreditCardListView.vue'),
+          meta: { title: '信用卡信息', icon: 'CreditCard', menuGroup: '财务', menuSubGroup: '财务设置' },
+        },
+        {
           path: 'users',
           name: 'users',
           component: () => import('@/views/UserListView.vue'),

@@ -1,4 +1,7 @@
-"""Schema 包：只导出六模块所需 schema。"""
+"""Schema 包：导出六模块与信用卡信息所需 schema。"""
+from app.schemas.finance import (
+    CreditCardCreate, CreditCardOut, CreditCardUpdate,
+)
 from app.schemas.shop import (
     ShopCreate, ShopOut, ShopSiteCreate, ShopSiteOut, ShopSiteUpdate, ShopUpdate,
 )
@@ -24,4 +27,5 @@ __all__ = [
     "RoleFieldPolicyItem", "RoleFieldPolicyOut", "RoleFieldPolicyUpdate",
     "DataScopeDefinitionOut", "RoleDataPolicyOut", "RoleDataPolicyUpdate",
     "CompanyCreate", "CompanyOut", "CompanyUpdate", "CompanyUpsertOut",
+    "CreditCardOut", "CreditCardCreate", "CreditCardUpdate",
 ]
