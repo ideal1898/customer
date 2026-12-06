@@ -26,7 +26,7 @@
     <section class="zn-body">
       <div class="zn-head">
         <div>
-          <div class="zn-crumb">源数据 / 紫鸟浏览器数据清单</div>
+          <div class="zn-crumb">紫鸟信息 / 紫鸟浏览器数据清单</div>
           <h2 class="zn-title">{{ currentMeta?.name || "紫鸟浏览器数据清单" }}</h2>
         </div>
         <el-button @click="loadRows" :icon="Refresh">刷新</el-button>
@@ -579,7 +579,7 @@ async function handleSync() {
 
 onMounted(async () => {
   if (!hasAnyPermission("ziniao:")) {
-    ElMessage.warning("当前账号无权访问源数据")
+    ElMessage.warning("当前账号无权访问紫鸟信息")
     return
   }
   try {

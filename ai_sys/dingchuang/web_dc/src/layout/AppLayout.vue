@@ -126,9 +126,9 @@ const title = import.meta.env.VITE_APP_TITLE || '鼎创店铺信息系统'
 // 菜单由路由表生成：新增页面只需在 router 的 meta 上标 menuGroup，这里无需改动
 const menus: MenuItem[] = buildMenus(appRouter.options.routes)
 
-// 源数据目录：无任何 ziniao 权限的用户不显示（接口侧仍有 403 兜底）
+// 紫鸟信息目录：无任何 ziniao 权限的用户不显示（接口侧仍有 403 兜底）
 if (!hasAnyPermission("ziniao:")) {
-  const idx = menus.findIndex((m) => m.title === "源数据")
+  const idx = menus.findIndex((m) => m.title === "紫鸟信息")
   if (idx >= 0) menus.splice(idx, 1)
 }
 
