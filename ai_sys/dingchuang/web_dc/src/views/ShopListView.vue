@@ -545,7 +545,7 @@
     <el-dialog v-model="brandPickerVisible" title="新增规划 · 第 1 步：选择品牌" width="760px" append-to-body>
       <div class="picker-toolbar">
         <el-input v-model="brandPickerKeyword" placeholder="品牌名称 / 注册号" clearable style="width: 240px" />
-        <span class="picker-hint">品牌来自品牌管理（商标库），选择后进入下一步</span>
+        <span class="picker-hint">选择品牌后进入下一步</span>
       </div>
       <el-table :data="filteredBrandOptions" size="small" border height="360" @row-click="handlePickPlanBrand">
         <el-table-column prop="name" label="品牌名称" min-width="130" />

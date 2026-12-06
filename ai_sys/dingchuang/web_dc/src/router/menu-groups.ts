@@ -17,16 +17,6 @@ export interface MenuGroupMeta {
 
 export const MENU_GROUPS: MenuGroupMeta[] = [
   { title: '基础资料', icon: 'Files' },
-  { title: '产品', icon: 'Goods' },
-  { title: '新品开发', icon: 'TrendCharts' },
-  { title: '源数据', icon: 'Connection' },
-  { title: '工具数据导入', icon: 'DataAnalysis', hidePanel: true },
-  { title: '项目工作台', icon: 'Monitor', hidePanel: true },
-  { title: '采购管理', icon: 'ShoppingCart' },
-  { title: '仓库', icon: 'House' },
-  { title: '物流', icon: 'Van' },
-  { title: '运营', icon: 'DataLine' },
-  { title: '财务', icon: 'Money', subGroups: ['往来管理', '账簿', '财务设置'] },
-  { title: '行政', icon: 'OfficeBuilding', hidePanel: true },
   { title: '设置', icon: 'Setting' },
+  { title: '源数据', icon: 'Connection' },
 ]
