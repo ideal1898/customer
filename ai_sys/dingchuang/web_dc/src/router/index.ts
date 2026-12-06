@@ -13,13 +13,13 @@ const router = createRouter({
     {
       path: '/',
       component: () => import('@/layout/AppLayout.vue'),
-      redirect: '/dashboard',
+      redirect: '/shops',
       children: [
         {
-          path: 'dashboard',
-          name: 'dashboard',
-          component: () => import('@/views/DashboardView.vue'),
-          meta: { title: '首页', icon: 'HomeFilled' },
+          path: 'shops',
+          name: 'shops',
+          component: () => import('@/views/ShopListView.vue'),
+          meta: { title: '店铺管理', icon: 'Shop' },
         },
         {
           path: 'companies',
@@ -32,12 +32,6 @@ const router = createRouter({
           name: 'service-providers',
           component: () => import('@/views/ServiceProviderListView.vue'),
           meta: { title: '服务商', icon: 'Service' },
-        },
-        {
-          path: 'shops',
-          name: 'shops',
-          component: () => import('@/views/ShopListView.vue'),
-          meta: { title: '店铺管理', icon: 'Shop' },
         },
         {
           path: 'addresses',
@@ -100,7 +94,7 @@ router.beforeEach(async (to) => {
 
   if (to.meta.public) {
     if (to.name === 'login' && store.isLoggedIn()) {
-      return { name: 'dashboard' }
+      return { name: 'shops' }
     }
     return true
   }

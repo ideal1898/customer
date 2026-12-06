@@ -61,7 +61,7 @@ async function handleLogin() {
   try {
     await userStore.login(form.username, form.password)
     ElMessage.success('登录成功')
-    const redirect = (route.query.redirect as string) || '/dashboard'
+    const redirect = (route.query.redirect as string) || '/shops'
     router.push(redirect)
   } catch {
     // 错误提示已在 axios 拦截器中处理
