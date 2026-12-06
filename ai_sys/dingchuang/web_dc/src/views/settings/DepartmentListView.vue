@@ -4,7 +4,7 @@
       <div class="card-header">
         <div>
           <span class="card-header__title">部门管理</span>
-          <span class="card-header__hint">审批流「部门主管」节点按这里的负责人派单</span>
+          <span class="card-header__hint">指定部门主管</span>
         </div>
         <div class="card-header__actions">
           <el-button @click="load">刷新</el-button>
@@ -40,7 +40,7 @@
     </el-table>
 
     <div v-if="!loading && !rows.length" class="empty-tip">
-      还没有部门。请款申请单/收款单如按「部门主管」审批，需要先建部门并指定主管。
+      还没有部门。可以先建部门并指定主管。
     </div>
 
     <el-dialog v-model="formVisible" :title="editingId ? '编辑部门' : '新增部门'" width="520px" destroy-on-close>
@@ -53,7 +53,7 @@
         </el-form-item>
         <el-form-item label="部门主管">
           <el-select v-model="form.leader_user_id" filterable clearable placeholder="选择主管" style="width: 100%">
-            <el-option v-for="u in users" :key="u.id" :label="u.name" :value="u.id" />
+            <el-option v-for="u in users" :key="u.id" :label="u.full_name || u.username" :value="u.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="上级部门">
@@ -96,10 +96,10 @@ import {
   type Department,
   type DepartmentPayload,
 } from '@/api/department'
-import { getWorkflowOptions, type WfUserOption } from '@/api/workflow'
+import { listUsers } from '@/api/user'
 
 const rows = ref<Department[]>([])
-const users = ref<WfUserOption[]>([])
+const users = ref<{ id: number; full_name: string | null }[]>([])
 const loading = ref(false)
 const saving = ref(false)
 const formVisible = ref(false)
@@ -195,8 +195,7 @@ async function handleDelete(row: Department) {
 
 onMounted(async () => {
   await load()
-  const opts = await getWorkflowOptions()
-  users.value = opts.users
+  users.value = await listUsers()
 })
 </script>
 

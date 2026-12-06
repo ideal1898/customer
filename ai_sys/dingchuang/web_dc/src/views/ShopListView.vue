@@ -354,89 +354,8 @@
           </el-table>
         </el-tab-pane>
 
-        <!-- 页签3：信用卡信息 -->
-        <el-tab-pane :label="`信用卡信息（${shopCards.length}）`" name="cards">
-          <div class="tab-toolbar">
-            <el-button type="primary" size="small" @click="openCardPicker">+ 添加信用卡</el-button>
-            <span class="tab-hint">从财务模块已有的信用卡中选择关联（支持一卡多店）</span>
-          </div>
-          <el-table :data="shopCards" size="small" border stripe v-loading="resLoading">
-            <el-table-column prop="card_name" label="卡简称" min-width="140" />
-            <el-table-column prop="card_no" label="卡号" min-width="150">
-              <template #default="{ row }"><span style="font-family:monospace;font-size:12px">{{ row.card_no || '—' }}</span></template>
-            </el-table-column>
-            <el-table-column prop="bank_name" label="发卡银行" min-width="120">
-              <template #default="{ row }">{{ row.bank_name || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="owner_entity" label="持有主体" min-width="150">
-              <template #default="{ row }">{{ row.owner_entity || '—' }}</template>
-            </el-table-column>
-            <el-table-column label="主体类型" width="100">
-              <template #default="{ row }">{{ row.account_nature === 'personal' ? '个人' : row.account_nature === 'company' ? '公司' : '—' }}</template>
-            </el-table-column>
-            <el-table-column label="启用" width="80">
-              <template #default="{ row }">
-                <el-tag :type="row.is_active ? 'success' : 'info'" size="small">{{ row.is_active ? '启用' : '停用' }}</el-tag>
-              </template>
-            </el-table-column>
-            <el-table-column prop="link_remark" label="店铺备注" min-width="130">
-              <template #default="{ row }">{{ row.link_remark || '—' }}</template>
-            </el-table-column>
-            <el-table-column label="操作" width="140" fixed="right">
-              <template #default="{ row }">
-                <el-button link type="primary" @click="handleCardRemark(row)">备注</el-button>
-                <el-button link type="danger" @click="handleCardRemove(row)">解除</el-button>
-              </template>
-            </el-table-column>
-            <template #empty><el-empty description="暂无信用卡，点「添加信用卡」关联" :image-size="60" /></template>
-          </el-table>
-        </el-tab-pane>
-
-        <!-- 页签4：设备信息（手机号 + 紫鸟 两个表格） -->
         <el-tab-pane label="设备信息" name="devices">
-          <div class="tab-hint tab-hint--block">紫鸟环境暂未建表，下方紫鸟表格为样式预留；手机号表格为真实数据。</div>
-          <!-- 表格A：手机号 -->
-          <div class="sub-table-bar"><b>手机号（{{ shopPhones.length }}）</b><el-button type="primary" size="small" @click="openPhonePicker">+ 添加手机号</el-button></div>
-          <el-table :data="shopPhones" size="small" border stripe v-loading="resLoading">
-            <el-table-column prop="tel_no" label="云号号码" min-width="130" />
-            <el-table-column prop="team_remark" label="团队备注" min-width="130">
-              <template #default="{ row }">{{ row.team_remark || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="number_type" label="云号类型" min-width="110">
-              <template #default="{ row }">{{ row.number_type || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="status" label="云号状态" width="110">
-              <template #default="{ row }">{{ row.status || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="activate_status" label="激活状态" width="110">
-              <template #default="{ row }">{{ row.activate_status || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="days_left" label="可用天数" width="90">
-              <template #default="{ row }">{{ row.days_left ?? '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="expire_date" label="到期日期" width="110">
-              <template #default="{ row }">{{ row.expire_date || '—' }}</template>
-            </el-table-column>
-            <el-table-column label="自动续费" width="90">
-              <template #default="{ row }"><el-tag :type="row.auto_renew ? 'success' : 'info'" size="small">{{ row.auto_renew ? '是' : '否' }}</el-tag></template>
-            </el-table-column>
-            <el-table-column prop="package_name" label="套餐" width="90">
-              <template #default="{ row }">{{ row.package_name || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="source" label="来源" width="110">
-              <template #default="{ row }">{{ row.source || '—' }}</template>
-            </el-table-column>
-            <el-table-column prop="collected_by" label="采集人" width="100">
-              <template #default="{ row }">{{ row.collected_by || '—' }}</template>
-            </el-table-column>
-            <el-table-column label="操作" width="140" fixed="right">
-              <template #default="{ row }">
-                <el-button link type="primary" @click="handlePhoneRemark(row)">备注</el-button>
-                <el-button link type="danger" @click="handlePhoneRemove(row)">解除</el-button>
-              </template>
-            </el-table-column>
-            <template #empty><el-empty description="暂无手机号，点「添加手机号」关联" :image-size="60" /></template>
-          </el-table>
+          <div class="tab-hint tab-hint--block">紫鸟环境数据。</div>
           <!-- 表格B：紫鸟（样式预留，无表） -->
           <div class="sub-table-bar sub-table-bar--zniao"><b>紫鸟环境（样式预留·暂不建表）</b><el-button size="small" disabled>+ 添加紫鸟环境</el-button></div>
           <el-table :data="[]" size="small" border>
@@ -556,73 +475,6 @@
       </template>
     </el-dialog>
 
-    <!-- 信用卡选择弹窗（关联已有信用卡） -->
-    <el-dialog v-model="cardPickerVisible" title="选择信用卡关联" width="900px" append-to-body>
-      <div class="picker-toolbar">
-        <el-input v-model="cardPickerKeyword" placeholder="卡简称 / 卡号 / 银行" clearable style="width: 260px" />
-        <span class="tab-hint">单选 · 从财务模块已有信用卡中选择，可一卡多店</span>
-      </div>
-      <el-table :data="filteredCardOptions" height="360" border stripe row-key="id">
-        <el-table-column width="56" align="center">
-          <template #default="{ row }">
-            <el-radio v-model="pickerCardId" :value="row.id" aria-label="选择" />
-          </template>
-        </el-table-column>
-        <el-table-column prop="id" label="ID" width="70" />
-        <el-table-column prop="card_name" label="卡简称" min-width="150" />
-        <el-table-column prop="card_no" label="卡号" min-width="150">
-          <template #default="{ row }">{{ row.card_no || '—' }}</template>
-        </el-table-column>
-        <el-table-column prop="bank_name" label="银行" min-width="120">
-          <template #default="{ row }">{{ row.bank_name || '—' }}</template>
-        </el-table-column>
-        <el-table-column prop="owner_entity" label="持有主体" min-width="150">
-          <template #default="{ row }">{{ row.owner_entity || '—' }}</template>
-        </el-table-column>
-        <el-table-column label="状态" width="80">
-          <template #default="{ row }">
-            <el-tag :type="row.is_active ? 'success' : 'info'" size="small">{{ row.is_active ? '启用' : '停用' }}</el-tag>
-          </template>
-        </el-table-column>
-      </el-table>
-      <template #footer>
-        <el-button @click="cardPickerVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmCardPicker">确定</el-button>
-      </template>
-    </el-dialog>
-
-    <!-- 手机号选择弹窗（关联已有云号） -->
-    <el-dialog v-model="phonePickerVisible" title="选择手机号关联" width="900px" append-to-body>
-      <div class="picker-toolbar">
-        <el-input v-model="phonePickerKeyword" placeholder="号码 / 团队备注 / 类型" clearable style="width: 260px" />
-        <span class="tab-hint">单选 · 从已有云号中选择，可一号多店</span>
-      </div>
-      <el-table :data="filteredPhoneOptions" height="360" border stripe row-key="id">
-        <el-table-column width="56" align="center">
-          <template #default="{ row }">
-            <el-radio v-model="pickerPhoneId" :value="row.id" aria-label="选择" />
-          </template>
-        </el-table-column>
-        <el-table-column prop="id" label="ID" width="70" />
-        <el-table-column prop="tel_no" label="云号号码" min-width="150" />
-        <el-table-column prop="team_remark" label="团队备注" min-width="160">
-          <template #default="{ row }">{{ row.team_remark || '—' }}</template>
-        </el-table-column>
-        <el-table-column prop="number_type" label="类型" min-width="120">
-          <template #default="{ row }">{{ row.number_type || '—' }}</template>
-        </el-table-column>
-        <el-table-column prop="status" label="状态" width="110">
-          <template #default="{ row }">{{ row.status || '—' }}</template>
-        </el-table-column>
-        <el-table-column prop="source" label="来源" width="120">
-          <template #default="{ row }">{{ row.source || '—' }}</template>
-        </el-table-column>
-      </el-table>
-      <template #footer>
-        <el-button @click="phonePickerVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmPhonePicker">确定</el-button>
-      </template>
-    </el-dialog>
 
     <!-- 公司主体单选弹窗 -->
     <el-dialog v-model="companyPickerVisible" title="选择公司主体" width="820px" append-to-body>
@@ -740,7 +592,6 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { listUsers } from '@/api/user'
 import type { UserInfo } from '@/api/auth'
-import { listCreditCards, type CreditCard } from '@/api/finance'
 import {
   listCompanies,
   REGION_LABELS,
@@ -757,15 +608,6 @@ import {
   updateShop,
   updateSite,
   // 店铺关联资源
-  listShopCreditCards,
-  addShopCreditCard,
-  updateShopCreditCardRemark,
-  removeShopCreditCard,
-  listShopPhones,
-  addShopPhone,
-  updateShopPhoneRemark,
-  removeShopPhone,
-  listTelnums,
   // 店铺规划（合并明细表：品牌 + 父级产品分类）
   ACCOUNT_TYPE_OPTIONS,
   getShopNavTree,
@@ -781,9 +623,6 @@ import {
   type Platform,
   type Shop,
   type ShopSite,
-  type ShopCreditCard,
-  type ShopPhone,
-  type TelnumItem,
 } from '@/api/shop'
 
 const loading = ref(false)
@@ -815,34 +654,7 @@ const categoryPickerKeyword = ref('')
 const categoryOptions = ref<PlanCategory[]>([])
 const pendingPlanBrand = ref<PlanBrand | null>(null)
 
-// ===== 店铺关联资源：信用卡 / 手机号 =====
-const resLoading = ref(false)
-const shopCards = ref<ShopCreditCard[]>([])
-const shopPhones = ref<ShopPhone[]>([])
-// 信用卡选择弹窗
-const cardPickerVisible = ref(false)
-const cardPickerKeyword = ref('')
-const cardOptions = ref<CreditCard[]>([])
-const pickerCardId = ref<number | null>(null)
-const filteredCardOptions = computed(() => {
-  const kw = cardPickerKeyword.value.trim().toLowerCase()
-  if (!kw) return cardOptions.value
-  return cardOptions.value.filter((c) =>
-    [c.card_name, c.card_no, c.bank_name, c.owner_entity].some((v) => v?.toLowerCase().includes(kw))
-  )
-})
-// 手机号选择弹窗
-const phonePickerVisible = ref(false)
-const phonePickerKeyword = ref('')
-const phoneOptions = ref<TelnumItem[]>([])
-const pickerPhoneId = ref<number | null>(null)
-const filteredPhoneOptions = computed(() => {
-  const kw = phonePickerKeyword.value.trim().toLowerCase()
-  if (!kw) return phoneOptions.value
-  return phoneOptions.value.filter((t) =>
-    [t.tel_no, t.team_remark, t.number_type].some((v) => v?.toLowerCase().includes(kw))
-  )
-})
+
 
 // 公司主体选择弹窗（单选）
 const companyPickerVisible = ref(false)
@@ -1161,8 +973,6 @@ function clearCompany() {
 function openCreate() {
   editingShop.value = null
   shopActiveTab.value = 'base'
-  shopCards.value = []
-  shopPhones.value = []
   Object.assign(shopForm, {
     shop_name: '',
     platform: 'amazon',
@@ -1207,23 +1017,7 @@ function openEdit(row: Shop) {
   void loadShopPlanItems(row.id)
 }
 
-// 加载店铺关联资源（信用卡 + 手机号）
-async function loadShopResources(shopId: number) {
-  resLoading.value = true
-  try {
-    const [cards, phones] = await Promise.all([
-      listShopCreditCards(shopId),
-      listShopPhones(shopId),
-    ])
-    shopCards.value = cards
-    shopPhones.value = phones
-  } catch {
-    shopCards.value = []
-    shopPhones.value = []
-  } finally {
-    resLoading.value = false
-  }
-}
+
 
 async function handleShopSave() {
   if (!shopFormRef.value) return
@@ -1407,112 +1201,6 @@ async function handleSiteDelete(shop: Shop, site: ShopSite) {
   await loadShops()
 }
 
-// ===== 信用卡关联操作 =====
-async function openCardPicker() {
-  if (!editingShop.value) return
-  pickerCardId.value = null
-  cardPickerKeyword.value = ''
-  cardPickerVisible.value = true
-  try {
-    cardOptions.value = await listCreditCards()
-  } catch {
-    cardOptions.value = []
-  }
-}
-
-async function confirmCardPicker() {
-  if (!editingShop.value || pickerCardId.value == null) {
-    ElMessage.warning('请选择一张信用卡')
-    return
-  }
-  try {
-    await addShopCreditCard(editingShop.value.id, pickerCardId.value)
-    ElMessage.success('信用卡已关联')
-    cardPickerVisible.value = false
-    await loadShopResources(editingShop.value.id)
-  } catch (err: any) {
-    ElMessage.error(err?.response?.data?.detail || '关联失败')
-  }
-}
-
-async function handleCardRemark(row: ShopCreditCard) {
-  if (!editingShop.value) return
-  try {
-    const { value } = await ElMessageBox.prompt('店铺维度的备注（不影响财务模块的主备注）', '关联备注', {
-      inputValue: row.link_remark || '',
-    })
-    await updateShopCreditCardRemark(editingShop.value.id, row.link_id, value || null)
-    ElMessage.success('备注已更新')
-    await loadShopResources(editingShop.value.id)
-  } catch { /* 取消 */ }
-}
-
-async function handleCardRemove(row: ShopCreditCard) {
-  if (!editingShop.value) return
-  try {
-    await ElMessageBox.confirm(`确定解除信用卡「${row.card_name}」与本店铺的关联吗？`, '提示', { type: 'warning' })
-  } catch { return }
-  await removeShopCreditCard(editingShop.value.id, row.link_id)
-  ElMessage.success('已解除')
-  await loadShopResources(editingShop.value.id)
-}
-
-// ===== 手机号关联操作 =====
-async function openPhonePicker() {
-  if (!editingShop.value) return
-  pickerPhoneId.value = null
-  phonePickerKeyword.value = ''
-  phonePickerVisible.value = true
-  try {
-    const res = await listTelnums(500)
-    phoneOptions.value = res.rows || []
-  } catch {
-    phoneOptions.value = []
-  }
-}
-
-async function confirmPhonePicker() {
-  if (!editingShop.value || pickerPhoneId.value == null) {
-    ElMessage.warning('请选择一个手机号')
-    return
-  }
-  try {
-    await addShopPhone(editingShop.value.id, pickerPhoneId.value)
-    ElMessage.success('手机号已关联')
-    phonePickerVisible.value = false
-    await loadShopResources(editingShop.value.id)
-  } catch (err: any) {
-    ElMessage.error(err?.response?.data?.detail || '关联失败')
-  }
-}
-
-async function handlePhoneRemark(row: ShopPhone) {
-  if (!editingShop.value) return
-  try {
-    const { value } = await ElMessageBox.prompt('店铺维度的备注', '关联备注', {
-      inputValue: row.link_remark || '',
-    })
-    await updateShopPhoneRemark(editingShop.value.id, row.link_id, value || null)
-    ElMessage.success('备注已更新')
-    await loadShopResources(editingShop.value.id)
-  } catch { /* 取消 */ }
-}
-
-async function handlePhoneRemove(row: ShopPhone) {
-  if (!editingShop.value) return
-  try {
-    await ElMessageBox.confirm(`确定解除手机号「${row.tel_no}」与本店铺的关联吗？`, '提示', { type: 'warning' })
-  } catch { return }
-  await removeShopPhone(editingShop.value.id, row.link_id)
-  ElMessage.success('已解除')
-  await loadShopResources(editingShop.value.id)
-}
-
-onMounted(() => {
-  loadShops()
-  loadUsers()
-  void loadCompaniesForPicker()
-})
 </script>
 
 <style scoped>
