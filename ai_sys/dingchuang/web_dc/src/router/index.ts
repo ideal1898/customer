@@ -95,8 +95,8 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const store = useUserStore()
   document.title = to.meta.title
-    ? `${to.meta.title} - ${import.meta.env.VITE_APP_TITLE || '顶创管理系统'}`
-    : import.meta.env.VITE_APP_TITLE || '顶创管理系统'
+    ? `${to.meta.title} - ${import.meta.env.VITE_APP_TITLE || '鼎创店铺信息系统'}`
+    : import.meta.env.VITE_APP_TITLE || '鼎创店铺信息系统'
 
   if (to.meta.public) {
     if (to.name === 'login' && store.isLoggedIn()) {

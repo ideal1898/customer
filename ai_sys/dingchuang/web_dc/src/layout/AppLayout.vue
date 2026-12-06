@@ -121,7 +121,7 @@ const router = useRouter()
 const userStore = useUserStore()
 const pwdDialogRef = ref<InstanceType<typeof PasswordDialog>>()
 
-const title = import.meta.env.VITE_APP_TITLE || '顶创管理系统'
+const title = import.meta.env.VITE_APP_TITLE || '鼎创店铺信息系统'
 
 // 菜单由路由表生成：新增页面只需在 router 的 meta 上标 menuGroup，这里无需改动
 const menus: MenuItem[] = buildMenus(appRouter.options.routes)

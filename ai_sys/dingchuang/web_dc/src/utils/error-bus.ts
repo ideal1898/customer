@@ -155,7 +155,7 @@ export function buildErrorPrompt(record: AppErrorRecord, index?: number): string
     extraText(extra, 'url') || (record.kind === 'api' ? record.title.split(' → ')[0] : '')
   const lines: string[] = [
     `【ERP 报错处理${index !== undefined ? ` ${index}` : ''}】`,
-    '项目：顶创管理系统（dingchuang）',
+    '项目：鼎创店铺信息系统（dingchuang）',
     `报错时间：${new Date(record.time).toLocaleString('zh-CN', { hour12: false })}`,
     `错误编号：${record.id}`,
     `接口：${endpoint || '—（非接口错误）'}`,

@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         env_file=CONFIG_FILE, env_file_encoding="utf-8", extra="ignore"
     )
 
-    APP_NAME: str = "顶创管理系统"
+    APP_NAME: str = "鼎创店铺信息系统"
     APP_ENV: str = "production"
     API_V1_PREFIX: str = "/api/v1"
     DEBUG: bool = False

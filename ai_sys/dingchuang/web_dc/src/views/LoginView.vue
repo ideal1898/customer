@@ -2,7 +2,7 @@
   <div class="login-page">
     <el-card class="login-card">
       <div class="login-header">
-        <img class="login-logo" src="@/assets/logo-icon.png" alt="顶创管理系统" />
+        <img class="login-logo" src="@/assets/logo-icon.png" alt="鼎创店铺信息系统" />
         <h1 class="login-title">{{ title }}</h1>
         <p class="login-subtitle">请使用您的账号登录</p>
       </div>
@@ -37,7 +37,7 @@ import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { Lock, User } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 
-const title = import.meta.env.VITE_APP_TITLE || '顶创管理系统'
+const title = import.meta.env.VITE_APP_TITLE || '鼎创店铺信息系统'
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
